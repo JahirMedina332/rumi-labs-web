@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function App() {
-  // Reemplaza con tu número real de WhatsApp Business (ej. 593987654321)
+
   const whatsappNumber = "593987348083";
   const getWaLink = (text) =>
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -13,7 +13,7 @@ export default function App() {
       description:
           "Landing page de alta conversión con agendamiento inteligente de citas, reseñas y confirmación directa a WhatsApp.",
       tag: "Demo #1 • Lista",
-      url: "https://TU-LINK-DE-DEMO-CLINICA.vercel.app", // Pega aquí el link de Vercel de tu clínica
+      url: "https://demo-clinica-sandy.vercel.app/"
     },
     {
       title: "Catálogo Express + Pedidos",
