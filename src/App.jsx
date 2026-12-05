@@ -13,7 +13,7 @@ export default function App() {
       description:
           "Landing page de alta conversión con agendamiento inteligente de citas, reseñas y confirmación directa a WhatsApp.",
       tag: "Demo #1 • Lista",
-      url: "https://demo-clinica-sandy.vercel.app/"
+      url: "https://demo-clinica-sandy.vercel.app"
     },
     {
       title: "Catálogo Express + Pedidos",
@@ -21,7 +21,7 @@ export default function App() {
       description:
           "Catálogo buscable por categorías con carrito de compras que envía el pedido formateado sin pagar comisiones.",
       tag: "Demo #2",
-      url: "#demo-catalogo",
+      url: "https://demo-catalogo-seven.vercel.app",
     },
     {
       title: "Portal Corporativo + Cotizador",
