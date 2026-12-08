@@ -28,8 +28,8 @@ export default function App() {
       category: "Servicios y Talleres",
       description:
           "Sitio web institucional con formulario inteligente que calcula presupuestos estimados y captura clientes.",
-      tag: "https://demo-cotizador-weld.vercel.app",
-      url: "#demo-cotizador",
+      tag: "Demo #3",
+      url: "https://demo-cotizador-weld.vercel.app",
     },
     {
       title: "Panel de Gestión (Mini-SaaS)",
