@@ -12,7 +12,7 @@ export default function App() {
       category: "Salud y Estética",
       description:
           "Landing page de alta conversión con agendamiento inteligente de citas, reseñas y confirmación directa a WhatsApp.",
-      tag: "Demo #1 • Lista",
+      tag: "Demo #1",
       url: "https://demo-clinica-sandy.vercel.app"
     },
     {
@@ -91,8 +91,8 @@ export default function App() {
                 R
               </div>
               <span className="text-xl font-bold tracking-tight">
-              RUMI <span className="text-[#C50337] font-medium tracking-widest">LABS</span>
-            </span>
+                RUMI <span className="text-[#C50337] font-medium tracking-widest">LABS</span>
+              </span>
             </div>
 
             <nav className="hidden md:flex items-center gap-8 text-sm text-zinc-300">
@@ -120,8 +120,8 @@ export default function App() {
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
             Construimos la infraestructura digital que hace{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C50337] via-[#ff2e63] to-[#ff7597]">
-            crecer tu negocio
-          </span>
+              crecer tu negocio
+            </span>
           </h1>
           <p className="mt-6 text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
             Desarrollamos páginas web de alta conversión, catálogos con pedidos a WhatsApp y sistemas a medida con bases sólidas para empresas y emprendedores.
@@ -144,42 +144,82 @@ export default function App() {
           </div>
         </section>
 
-        {/* VITRINA DE DEMOS */}
+        {/* VITRINA DE DEMOS CON VISTA PREVIA EN VIVO */}
         <section id="demos" className="max-w-6xl mx-auto px-4 py-20 border-t border-white/10">
           <div className="text-center mb-14">
-            <h2 className="text-3xl md:text-4xl font-bold">Soluciones listas para adaptar</h2>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#ff4d79]">
+              Portafolio Interactivo
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mt-1">Soluciones listas para adaptar</h2>
             <p className="mt-3 text-zinc-400">
-              Prueba nuestros sistemas demostrativos y visualiza cómo funcionaría tu negocio en internet.
+              Visualiza nuestros sistemas reales en funcionamiento y haz clic sobre cualquiera para probarlo.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-8">
             {demos.map((demo, idx) => (
                 <div
                     key={idx}
-                    className="bg-[#0A0E17] border border-white/10 hover:border-[#C50337]/70 rounded-2xl p-6 flex flex-col justify-between transition group shadow-lg"
+                    className="bg-[#0A0E17] border border-white/10 hover:border-[#C50337]/80 rounded-3xl overflow-hidden flex flex-col justify-between transition duration-300 group shadow-2xl"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-semibold text-[#ff5c87] bg-[#C50337]/15 border border-[#C50337]/30 px-3 py-1 rounded-full">
-                    {demo.category}
-                  </span>
-                      <span className="text-xs text-zinc-500 font-mono">{demo.tag}</span>
+                    {/* BARRA SUPERIOR TIPO NAVEGADOR */}
+                    <div className="bg-[#121826] px-4 py-2.5 border-b border-white/10 flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                      </div>
+                      <span className="text-[11px] text-zinc-400 font-mono truncate max-w-[180px] sm:max-w-xs">
+                        {demo.url.replace("https://", "")}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#ff5c87] bg-[#C50337]/15 px-2.5 py-0.5 rounded">
+                        {demo.tag}
+                      </span>
                     </div>
-                    <h3 className="text-xl font-bold group-hover:text-[#ff4d79] transition">
-                      {demo.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-                      {demo.description}
-                    </p>
-                  </div>
 
-                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    {/* VISTA PREVIA EN VIVO ESCALADA */}
                     <a
                         href={demo.url}
-                        target={demo.url.startsWith("http") ? "_blank" : "_self"}
+                        target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-white hover:text-[#ff4d79] flex items-center gap-1 transition"
+                        className="block relative w-full h-64 bg-slate-900 overflow-hidden cursor-pointer"
+                    >
+                      <iframe
+                          src={demo.url}
+                          title={demo.title}
+                          loading="lazy"
+                          className="w-[1280px] h-[800px] origin-top-left scale-[0.30] sm:scale-[0.43] pointer-events-none border-0"
+                      />
+
+                      {/* EFECTO HOVER PARA ABRIR DEMO */}
+                      <div className="absolute inset-0 bg-[#02060E]/45 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center backdrop-blur-[2px]">
+                        <span className="bg-[#C50337] text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-xl transform translate-y-2 group-hover:translate-y-0 transition">
+                          Abrir Demo Completa ↗
+                        </span>
+                      </div>
+                    </a>
+
+                    {/* DETALLES DE LA SOLUCIÓN */}
+                    <div className="p-6">
+                      <span className="text-xs font-semibold text-[#ff5c87] bg-[#C50337]/15 border border-[#C50337]/30 px-3 py-1 rounded-full">
+                        {demo.category}
+                      </span>
+                      <h3 className="text-xl font-bold mt-3 group-hover:text-[#ff4d79] transition">
+                        {demo.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                        {demo.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between">
+                    <a
+                        href={demo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-bold text-white hover:text-[#ff4d79] flex items-center gap-1.5 transition"
                     >
                       Probar Demo en vivo →
                     </a>
@@ -219,8 +259,8 @@ export default function App() {
                   <div>
                     {srv.featured && (
                         <span className="inline-block text-xs font-bold uppercase tracking-wider text-white bg-[#C50337] px-3 py-1 rounded-full mb-4">
-                    Más solicitado
-                  </span>
+                          Más solicitado
+                        </span>
                     )}
                     <h3 className="text-xl font-bold">{srv.name}</h3>
                     <p className="text-sm text-zinc-400 mt-1">{srv.subtitle}</p>
