@@ -37,7 +37,7 @@ export default function App() {
       description:
           "Sistema administrativo web para controlar clientes, membresías, vencimientos e historial operativo.",
       tag: "Demo #4",
-      url: "#demo-sistema",
+      url: "https://demo-sistema-saas.vercel.app",
     },
   ];
 
